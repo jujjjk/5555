@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>无障碍工具最小接入页</title>
+    <link rel="stylesheet" href="res/elder.css" />
+    <style>
+        body {
+            margin: 0;
+            font-family: "Microsoft YaHei", sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            gap: 12px;
+            padding: 16px 24px;
+            background: #14395b;
+        }
+
+        .tool-link {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 8px;
+            color: #fff;
+            background: #1e8a5f;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .tool-link.secondary {
+            background: #2090d1;
+        }
+
+        .wrap {
+            max-width: 960px;
+            margin: 32px auto;
+            padding: 0 20px 48px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(20, 57, 91, 0.08);
+        }
+
+        h1, h2 {
+            color: #14395b;
+        }
+
+        p, li {
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        code, pre {
+            font-family: Consolas, monospace;
+        }
+
+        pre {
+            overflow: auto;
+            padding: 16px;
+            border-radius: 10px;
+            background: #0f172a;
+            color: #e5eefc;
+        }
+    </style>
+</head>
+<body>
+    <div id="wza"></div>
+    <div class="topbar">
+        <a id="wzayd" class="tool-link" href="javascript:;" title="打开无障碍工具条">无障碍阅读</a>
+        <a id="wzaElder" class="tool-link secondary" href="javascript:;" title="打开适老模式">适老模式</a>
+    </div>
+
+    <div class="wrap">
+        <div class="card">
+            <h1>无障碍工具最小接入页</h1>
+            <p>这个页面不是演示官网，而是只保留了最小入口，方便你直接试这个工具本体。</p>
+
+            <h2>怎么用</h2>
+            <p>点击顶部的“无障碍阅读”或“适老模式”，仓库里的工具脚本会把真正的工具条注入到当前页面。</p>
+
+            <h2>接到你自己的页面</h2>
+            <pre><code>&lt;div id="wza"&gt;&lt;/div&gt;
+&lt;a id="wzayd" href="javascript:;"&gt;无障碍阅读&lt;/a&gt;
+&lt;a id="wzaElder" href="javascript:;"&gt;适老模式&lt;/a&gt;
+&lt;script src="res/jquery-3.6.1.min.js"&gt;&lt;/script&gt;
+&lt;script id="rrbayJs" src="/canyou/js/wza.min.js"&gt;&lt;/script&gt;</code></pre>
+
+            <h2>重要说明</h2>
+            <ul>
+                <li>`#wza` 是工具条挂载容器，缺少它时，点击按钮不会把工具条渲染出来。</li>
+                <li>`canyou` 目录要放在站点根路径下，因为脚本内部使用了很多 `/canyou/...` 绝对路径。</li>
+                <li>如果你的网站域名不是 `localhost`，需要按你的域名新建 `canyou/js/site/域名.js` 来配置区域跳转。</li>
+                <li>不做区域配置时，普通朗读、配色、字号、显示屏等通用功能通常也能先用。</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="res/jquery-3.6.1.min.js"></script>
+    <script id="rrbayJs" src="/canyou/js/wza.min.js"></script>
+</body>
+</html>
